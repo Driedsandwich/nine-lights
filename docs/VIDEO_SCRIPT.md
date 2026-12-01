@@ -1,0 +1,13 @@
+# Nine Lights demo script
+
+**Target runtime 2:20.** Record the live Pages build with a funded Diana-only QoreX account. Record approval windows and receipts as they occur. Trim confirmation waits between shots and keep the complete video below 3:00. Keep wallet setup, credentials and account recovery screens out of the recording.
+
+| Time | On screen | English narration |
+| --- | --- | --- |
+| 0:00–0:12 | Nine Lights cover, then the published Nine Lights page with four lit cells and the Diana testnet badge. | “Nine Lights is a three-move puzzle on QoreChain Diana. Every move is a native transaction you approve in QoreX.” |
+| 0:12–0:28 | Point to a light and its edge neighbors. Click **Connect QoreX**, approve sharing the public address and show it on the page. | “A move flips one tile and its edge neighbors. The goal is to leave all nine lights dark after three moves.” |
+| 0:28–0:55 | Select A1, click **Sign move**, show the QoreX approval sheet with the sender, recipient, 1 uqor, memo and fee. After approval, show the first indexed receipt and changed grid. | “Here’s move one. It sends one uqor back to my own Diana address. The memo records the attempt, move number and tile. QoreX signs with secp256k1 and ML-DSA-87, and the grid updates when Diana verifies the transaction.” |
+| 0:55–1:16 | Open move 1’s real explorer URL with **Testnet** selected. Highlight the native hash and hybrid verification in the explorer or show the REST response with the verification event and registered signer address. | “This is the same hash shown in the game. The Diana receipt records successful hybrid verification. A signature forged with only the classical key would still be missing the registered post-quantum signature.” |
+| 1:16–1:43 | Back in Nine Lights, show B2 and C2, each selected, approved and indexed. Cut confirmation waits. Hold on “All lights out” and three receipts. | “Two more individually approved moves finish the board. All nine lights are dark, with three verified move receipts.” |
+| 1:43–2:06 | Click **Share solved board**. Paste the hosted link into a separate browser window without QoreX and step back to the starting board, then forward. | “This link names a public address, attempt and block range. A fresh browser reads the same three transactions from Diana and rebuilds the board.” |
+| 2:06–2:20 | Show the published URL, public GitHub repo, and project page’s Diana address. If a device recording is available, briefly show the hosted app on a phone in QoreX. | “Nine Lights is a Quantum Pass entry built from the official full-stack scaffold. The code, threat model and AI workflow are in the public repository.” |

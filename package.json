@@ -1,0 +1,21 @@
+{
+  "name": "nine-lights",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "postbuild": "node -e \"require('node:fs').copyFileSync('LICENSE', 'apps/web/dist/LICENSE')\"",
+    "preview": "npm run preview --workspace apps/web",
+    "test:e2e": "npm run build && playwright test",
+    "media:cover": "node scripts/capture-cover.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "create-qorechain-dapp": "0.14.0"
+  }
+}

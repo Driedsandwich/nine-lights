@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nine Lights · Featured image</title>
+  <style>
+    :root { color-scheme: dark; color: #f1f5ed; background: #0b110e; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      width: 1600px; height: 900px; margin: 0; overflow: hidden;
+      background: radial-gradient(ellipse at 74% 47%, #294332 0, #101b14 38%, transparent 69%),
+        repeating-linear-gradient(0deg, transparent 0 49px, #a0ceb00b 49px 50px),
+        repeating-linear-gradient(90deg, transparent 0 49px, #a0ceb00b 49px 50px);
+    }
+    main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 74px; align-items: center; height: 100%; padding: 92px 104px; }
+    .identity { display: flex; gap: 13px; align-items: center; font: 17px/1.25 ui-monospace, monospace; letter-spacing: .14em; color: #b9f0cc; }
+    .mark { display: grid; grid-template-columns: repeat(3, 6px); padding: 9px; gap: 3px; border-radius: 8px; border: 1px solid #577363; background: #24382b; }
+    .mark i { width: 6px; height: 6px; border-radius: 1px; background: #658071; }
+    .mark i:nth-child(2n + 1) { background: #b9f0cc; }
+    h1 { font-size: 160px; line-height: .86; letter-spacing: -.09em; margin: 37px 0 28px; font-weight: 750; }
+    .lead { color: #cad7cd; font-size: 31px; letter-spacing: -.033em; line-height: 1.3; margin: 0; max-width: 20ch; }
+    .proof { margin: 46px 0 0; padding: 18px 0 0; border-top: 1px solid #3d5647; color: #b9f0cc; font: 15px/1.3 ui-monospace, monospace; letter-spacing: .07em; max-width: 500px; }
+    .device { border: 1px solid #527160; background: #15231b; padding: 24px 26px 25px; border-radius: 26px; box-shadow: 0 36px 110px #000a; }
+    .device-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 19px; border-bottom: 1px solid #375145; color: #c7ded0; font: 15px/1.2 ui-monospace, monospace; letter-spacing: .12em; }
+    .device-head span:last-child { color: #ffd084; }
+    .grid { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .tile {
+      display: grid; place-items: center; aspect-ratio: 1.12; border-radius: 13px; border: 1px solid #476352;
+      position: relative; background: linear-gradient(155deg, #2c4534, #1e3025); color: #afc2b5;
+    }
+    .tile span { position: absolute; top: 10px; left: 12px; font: 13px/1.2 ui-monospace, monospace; }
+    .lamp { width: 35px; height: 35px; border-radius: 50%; background: #496654; border: 4px solid #3d5747; box-shadow: 0 0 0 1px #5f7f69; }
+    .tile.on {
+      border-color: #ffd38c; color: #5d3a19; background: repeating-linear-gradient(130deg, #fff4cf20 0 1px, transparent 1px 4px),
+        linear-gradient(147deg, #ffdfa0, #f1a35a); box-shadow: 0 0 26px #f5ae5d37, inset 0 1px #fff0c2;
+    }
+    .on .lamp { background: #fff3c4; border-color: #ffe1a3; box-shadow: 0 0 0 1px #c98844, 0 0 22px #fff1b4ab; }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> QUANTUM PASS</div>
+      <h1>Nine<br>Lights</h1>
+      <p class="lead">Three moves to turn every light out.</p>
+      <p class="proof">QOREX &nbsp;·&nbsp; DIANA TESTNET &nbsp;·&nbsp; ML-DSA-87</p>
+    </div>
+    <section class="device" aria-label="Nine Lights starting grid">
+      <div class="device-head"><span>LIGHT GRID</span><span>4 / 9 LIT</span></div>
+      <div class="grid" aria-hidden="true">
+        <div class="tile on"><span>A1</span><i class="lamp"></i></div>
+        <div class="tile"><span>A2</span><i class="lamp"></i></div>
+        <div class="tile"><span>A3</span><i class="lamp"></i></div>
+        <div class="tile"><span>B1</span><i class="lamp"></i></div>
+        <div class="tile"><span>B2</span><i class="lamp"></i></div>
+        <div class="tile on"><span>B3</span><i class="lamp"></i></div>
+        <div class="tile on"><span>C1</span><i class="lamp"></i></div>
+        <div class="tile"><span>C2</span><i class="lamp"></i></div>
+        <div class="tile on"><span>C3</span><i class="lamp"></i></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
