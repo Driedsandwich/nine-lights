@@ -1,10 +1,10 @@
 # Nine Lights
 
-Nine Lights is a three-move puzzle for the Build Before Q-Day **Quantum Pass** category. Every accepted move is a separate QoreX-approved native transaction on `qorechain-diana`. The grid is rebuilt from Diana receipts, and a solved board can be replayed in any browser.
+Nine Lights is a three-move puzzle for the Build Before Q-Day **Quantum Pass** category. Every accepted move is a separate QoreX-approved native transaction on `qorechain-diana`. The grid is rebuilt from Diana receipts, and a solved board can be replayed in any browser as long as the public Diana node still serves those blocks.
 
 ## Play
 
-1. Open the app and connect QoreX with Diana selected. Fund a dedicated testnet account with the faucet using its native `qor1…` address. On a phone, switch to testnet and open the public HTTPS app URL in QoreX’s dApp browser. [QoreX testnet settings](https://docs.qorechain.io/qorex/testnet-features/#how-to-reach-the-testnet-in-qorex) · [Diana faucet](https://dashboard.qorechain.io/faucet) · [QoreX mobile browser](https://docs.qorechain.io/qorex/dapp-browser/)
+1. Open [the app](https://driedsandwich.github.io/nine-lights/) and connect QoreX with Diana selected. Fund a dedicated testnet account with the faucet using its native `qor1…` address. On a phone, switch to testnet and open the public HTTPS app URL in QoreX’s dApp browser. [QoreX testnet settings](https://docs.qorechain.io/qorex/testnet-features/#how-to-reach-the-testnet-in-qorex) · [Diana faucet](https://dashboard.qorechain.io/faucet) · [QoreX mobile browser](https://docs.qorechain.io/qorex/dapp-browser/)
 2. Select a tile, then choose **Sign move**. Review the memo and the 1 uqor native self-send in QoreX. The wallet shows the fee before you approve. A fresh account may incur a separate, one-time post-quantum key registration transaction and fee. [QoreX native signing](https://docs.qorechain.io/qorex/dapp-integration/#send-a-qorechain-transaction-signandbroadcast)
 3. Each move flips the selected tile and its orthogonal neighbors. When all nine lights are dark after move three, choose **Share solved board**. The recipient can step backward and forward through the verified history without a wallet.
 
@@ -43,8 +43,8 @@ The fest Prizes page asks for a testnet deployment. The official fest overview d
 
 | Submission evidence | Value |
 | --- | --- |
-| Public GitHub repository | Pending publication |
-| Public HTTPS app URL | Pending GitHub Pages publish |
+| Public GitHub repository | https://github.com/Driedsandwich/nine-lights |
+| Public HTTPS app URL | https://driedsandwich.github.io/nine-lights/ |
 | Diana signing address used for all three moves | Pending a real QoreX playthrough |
 | Verified move hashes | Pending a real QoreX playthrough |
 | Public solved-board replay | Pending a real QoreX playthrough |
