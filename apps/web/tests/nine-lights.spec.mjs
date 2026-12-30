@@ -175,6 +175,37 @@ test("ignores a declined approval and guards a mobile account change before sign
   await phone.close();
 });
 
+test("resumes the new attempt after a late wallet reply in another tab", async ({ page, context }) => {
+  const ledger = [];
+  const approval = Promise.withResolvers();
+  await stubDiana(page, ledger);
+  await stubWallet(page, () => approval.promise);
+  await page.goto("./");
+  await connect(page);
+  await playMove(page, "A1");
+  await expect(page.getByText("Approve the move in QoreX…")).toBeVisible();
+
+  const next = await context.newPage();
+  await stubDiana(next, ledger);
+  await stubWallet(next, ({ memo }) => {
+    const entry = chainMove({ memo, number: 50 });
+    ledger.push(entry);
+    return { code: 0, txHash: entry.tx_response.txhash };
+  });
+  await next.goto("./");
+  await connect(next);
+  await next.getByRole("button", { name: "Start a new attempt" }).click();
+  await playMove(next, "B2");
+  await verifyCount(next, 1);
+
+  approval.resolve({ reject: true });
+  await expect(page.getByRole("alert")).toContainText("declined");
+  await next.reload();
+  await connect(next);
+  await verifyCount(next, 1);
+  await expect(next.getByRole("listitem").first()).toContainText("Tile B2");
+});
+
 async function demoLabel(page) {
   await page.evaluate(() => {
     const label = document.createElement("aside");

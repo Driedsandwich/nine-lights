@@ -126,6 +126,11 @@ function Play() {
     setAttempt(next);
   }
 
+  function savePendingReply(next: Attempt) {
+    const saved = loadAttempt(next.run.address);
+    if (!saved || saved.run.id === next.run.id) saveAttempt(next);
+  }
+
   async function perform(text: string, action: (current: () => boolean) => Promise<void>) {
     if (busy.current) return;
     const version = connection.current;
@@ -150,7 +155,7 @@ function Play() {
     let waiting = false;
     if (next.pending) {
       if (history.length >= next.pending.ordinal) {
-        saveAttempt({ run: next.run });
+        savePendingReply({ run: next.run });
         if (current()) {
           setAttempt({ run: next.run });
           setSelected(undefined);
@@ -159,7 +164,7 @@ function Play() {
         const failure = await pendingFailure(next.run, next.pending);
         waiting = !failure;
         if (failure) {
-          saveAttempt({ run: next.run });
+          savePendingReply({ run: next.run });
           if (current()) {
             setAttempt({ run: next.run });
             setError(failure);
@@ -222,7 +227,7 @@ function Play() {
       try {
         const result = await send();
         if (result.code !== 0) {
-          saveAttempt({ run });
+          savePendingReply({ run });
           if (current()) {
             setAttempt({ run });
             setError(`QoreX returned chain code ${result.code}.`);
@@ -230,11 +235,11 @@ function Play() {
           return;
         }
         next = { run, pending: { ordinal, hash: nativeHash(result.txHash) } };
-        saveAttempt(next);
+        savePendingReply(next);
         if (current()) setAttempt(next);
       } catch (cause) {
         if ([4001, 4100, 4200, 4902, -32602].includes(walletCode(cause) ?? 0)) {
-          saveAttempt({ run });
+          savePendingReply({ run });
           if (current()) setAttempt({ run });
         }
         throw cause;
